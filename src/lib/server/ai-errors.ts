@@ -47,7 +47,7 @@ export function requireGoogleApiKey(): Response | null {
     {
       error: 'missing_api_key',
       message:
-        'Missing GOOGLE_GENERATIVE_AI_API_KEY. Add a valid key to ai-interview-platform/.env.local and restart the dev server.',
+        'Missing GOOGLE_GENERATIVE_AI_API_KEY. Add a valid Gemini API key to .env.local and restart the dev server.',
     } satisfies ApiErrorBody,
     { status: 401 }
   );
@@ -92,7 +92,7 @@ export function mapGoogleAIError(error: unknown): { status: number; body: ApiErr
       body: {
         error: 'api_key_invalid',
         message:
-          'Google AI API key is invalid or expired. Update GOOGLE_GENERATIVE_AI_API_KEY in ai-interview-platform/.env.local and restart the dev server.',
+          'Google AI API key is invalid or expired. Update GOOGLE_GENERATIVE_AI_API_KEY in .env.local and restart the dev server.',
       },
     };
   }

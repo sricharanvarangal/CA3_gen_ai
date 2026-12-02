@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "InterviewAI — AI-Powered Interview Practice",
-  description: "Paste a job description and get a realistic AI-powered interview with detailed performance feedback.",
+  title: "EduMentor AI — Learning and Mock Assessments",
+  description: "Turn your syllabus into AI-powered mock assessments, clear feedback, and a focused learning plan.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

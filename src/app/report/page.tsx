@@ -47,9 +47,11 @@ export default function ReportPage() {
   useEffect(() => {
     const r = loadReport();
     if (!r) { router.push('/'); return; }
-    setReport(r);
-    // Auto-expand first question
-    if (r.questionFeedback?.[0]) setExpandedQ(r.questionFeedback[0].questionId);
+    const frame = window.requestAnimationFrame(() => {
+      setReport(r);
+      if (r.questionFeedback?.[0]) setExpandedQ(r.questionFeedback[0].questionId);
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [router]);
 
   if (!report) return (

@@ -1,106 +1,77 @@
-# 🚀 AI Interview Platform
+﻿# EduMentor AI
 
-An intelligent full-stack web application that simulates real-time technical interviews using AI. It generates questions, evaluates answers, and provides detailed performance reports.
+EduMentor AI turns subject syllabi, topic notes, and study documents into mock assessments with answer review and learning feedback. The original AI interview practice flow remains available as a separate experience.
 
----
+## Features
 
-## 📌 Features
+- Generate a mock test from a topic, syllabus, or uploaded PDF, DOCX, and TXT document
+- Preview and edit extracted document text before generating questions
+- Choose 1–30 questions, difficulty, question types, optional timer, AI provider, and model
+- Take timed or untimed assessments with navigation and saved answers
+- Review scores, answers, explanations, and performance by topic
+- Use Google Gemini or Groq through server-side provider integrations
+- Continue the original interview practice at `/interview-practice`
 
-- 🤖 AI-based question generation from job descriptions
-- 🎯 Personalized interview sessions
-- 📝 Answer evaluation using AI
-- 📊 Performance reports and feedback
-- ⚡ Real-time interview simulation
-- 🔐 Session management
+## Requirements
 
----
+- Node.js 20 or later
+- An API key for at least one supported provider
 
-## 🏗️ Tech Stack
-
-### Frontend
-- Next.js (App Router)
-- React
-- Tailwind CSS
-
-### Backend
-- Next.js API Routes
-- Node.js
-
-### AI Integration
-- OpenAI / LLM APIs
-
-### Others
-- TypeScript
-- ESLint
-
----
----
-
-## ⚙️ Installation & Setup
-
-### 1️⃣ Clone the repository
+## Setup
 
 ```bash
-git clone https://github.com/sricharanvarangal/FullStack_project.git
-cd FullStack_project
-2️⃣ Install dependencies
 npm install
-3️⃣ Setup environment variables
+```
 
-Create a .env.local file:
+Copy `.env.example` to `.env.local` and configure at least one provider key:
 
-OPENAI_API_KEY=your_api_key_here
-4️⃣ Run the development server
+```dotenv
+GEMINI_API_KEY=your_gemini_key
+GROQ_API_KEY=your_groq_key
+ASSESSMENT_SECRET=your_random_32_byte_secret
+```
+
+The preserved interview practice API uses `GOOGLE_GENERATIVE_AI_API_KEY`; it can be the same Gemini key as `GEMINI_API_KEY`. `ASSESSMENT_SECRET` should be a stable random secret (for example, generate one with `openssl rand -hex 32`) so an in-progress assessment can be graded after a server restart or provider change. Never use a `NEXT_PUBLIC_` variable for provider keys.
+
+Start the development server:
+
+```bash
 npm run dev
+```
 
-App will run on:
+Open [http://localhost:3000](http://localhost:3000).
 
-http://localhost:3000
-🔌 API Endpoints
-Endpoint	Description
-/api/parse-jd	Extracts data from job description
-/api/generate-questions	Generates interview questions
-/api/interview	Handles interview session
-/api/evaluate	Evaluates candidate answers
-🧠 How It Works
-User provides job description
-System extracts key skills
-AI generates relevant interview questions
-User answers questions
-AI evaluates responses
-Detailed report is generated
-📊 Future Improvements
-🎥 Video-based interview support
-🧠 Advanced scoring models
-📈 Analytics dashboard
-👤 User authentication system
-🤝 Contributing
-Fork the repository
-Create a new branch
-Make your changes
-Submit a pull request
-📜 License
+## Assessment flow
 
-This project is licensed under the MIT License.
+1. Enter a topic or subject and paste the relevant material, or upload a PDF, DOCX, or TXT syllabus (up to 10 MB).
+2. Review/edit the extracted text and configure the assessment.
+3. Answer questions, navigate freely, and submit (or let the optional timer submit it).
+4. Review results and topic feedback. Assessment records are saved in this browser's local storage.
 
-👨‍💻 Author
-Sricharan Varangal
-Contributors: Kollipakula Nikhil
-⭐ Support
+Assessment questions are validated server-side. Correct answers and explanations are encrypted on the server and are not included in the pre-submission question response. All provider requests run in server route handlers; keys are never sent to the browser.
 
-If you like this project, give it a ⭐ on GitHub!
+## API routes
 
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /api/providers` | Return supported models and whether each provider is configured (never returns keys) |
+| `POST /api/assessments/extract` | Extract text from a syllabus document |
+| `POST /api/assessments/generate` | Generate and validate mock test questions |
+| `POST /api/assessments/grade` | Grade a submitted assessment and return feedback |
+| `POST /api/parse-jd` | Existing interview job-description parsing |
+| `POST /api/generate-questions` | Existing interview question generation |
+| `POST /api/interview` | Existing interview conversation |
+| `POST /api/evaluate` | Existing interview report generation |
 
----
+## Development checks
 
-## 💡 If you want next level
-I can also:
-- Customize README based on **your exact UI screenshots**
-- Add **deployment steps (Vercel / Render / AWS)**
-- Add **architecture diagram**
-- Add **badges + professional portfolio-level README**
+```bash
+npm run lint
+npm run build
+```
 
-Just tell me 👍
-::contentReference[oaicite:0]{index=0}
+There is currently no automated test script in `package.json`.
 
-## 📁 Project Structure
+## Storage and limitations
+
+The project has no authentication or database. Interview sessions/reports and assessment history therefore remain browser-local, matching the existing persistence approach. Clearing browser storage removes that history. Assessment keys and provider keys are not stored in assessment records.

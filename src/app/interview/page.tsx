@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import { useChat } from '@ai-sdk/react';
@@ -24,14 +23,35 @@ function useTimer(running: boolean) {
   return `${mm}:${ss}`;
 }
 
-function getMessageText(msg: any): string {
+type ChatMessage = {
+  parts?: unknown;
+  content?: unknown;
+};
+
+function getMessageText(msg: ChatMessage): string {
   if (Array.isArray(msg.parts)) {
-    const text = msg.parts.filter((p: any) => p.type === 'text').map((p: any) => p.text ?? '').join('');
+    const text = msg.parts
+      .filter((part): part is { type: 'text'; text?: unknown } =>
+        typeof part === 'object' &&
+        part !== null &&
+        'type' in part &&
+        part.type === 'text'
+      )
+      .map((part) => typeof part.text === 'string' ? part.text : '')
+      .join('');
     if (text) return text;
   }
   if (typeof msg.content === 'string' && msg.content) return msg.content;
   if (Array.isArray(msg.content)) {
-    return msg.content.filter((p: any) => p.type === 'text').map((p: any) => p.text ?? '').join('');
+    return msg.content
+      .filter((part): part is { type: 'text'; text?: unknown } =>
+        typeof part === 'object' &&
+        part !== null &&
+        'type' in part &&
+        part.type === 'text'
+      )
+      .map((part) => typeof part.text === 'string' ? part.text : '')
+      .join('');
   }
   return '';
 }
